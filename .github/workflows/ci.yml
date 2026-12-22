@@ -25,7 +25,7 @@ jobs:
         run: uv run --locked python -m compileall -q scripts
 
       - name: Lint SQL
-        run: uv run --locked sqlfluff lint models tests
+        run: uv run --locked sqlfluff lint models tests analyses
 
       - name: Configure dbt profile
         run: cp profiles.yml.example profiles.yml

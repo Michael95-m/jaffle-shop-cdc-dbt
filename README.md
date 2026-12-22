@@ -116,9 +116,13 @@ After Batch 2, 27 of 31 Finance groups matched exactly. All four discrepancies o
 
 The combined order count is the sum of method-specific distinct counts. A single order may contribute to multiple methods.
 
-Investigation found 66 current orders created on April 13 with no payment CDC event in either supplied delivery. Seven were returned and the remaining 59 satisfy the order and customer eligibility rules. The pattern supports missing payment events as the likely cause of the shortfall across all four methods. Finance provides aggregate totals, so the exact missing payments and their methods cannot be determined from the available data. The reconciliation test continues to report these four groups as failures, preserving the measured warehouse results.
+Investigation found 66 current orders created on April 13 with no payment CDC event in either supplied delivery. Seven were returned and the remaining 59 satisfy the order and customer eligibility rules. The [missing-payment analysis](analyses/missing_payment_events.sql) returns those 59 distinct order IDs, all with a completed status, providing a list for upstream investigation. The pattern supports missing payment events as the likely cause of the shortfall across all four methods. Finance provides aggregate totals, so the exact missing payments and their methods cannot be determined from the available data. The reconciliation test continues to report these four groups as failures, preserving the measured warehouse results.
 
 See the [Batch 1 differences](evidence/batch_1/reconciliation_details.csv) and [Batch 2 differences](evidence/batch_2/reconciliation_details.csv).
+
+## Continuous integration
+
+[GitHub Actions](.github/workflows/ci.yml) validates Python syntax, SQLFluff linting of models, tests and analyses, and dbt project configuration on pushes and pull requests. The workflow runs using locked dependencies and the example DuckDB profile. It performs static checks without the assessment CSVs. The local replay evidence above covers data-dependent execution and reconciliation.
 
 ## How to run
 
@@ -160,6 +164,14 @@ The Finance test returns a nonzero exit code for the documented differences in b
 uv run --locked dbt test --profiles-dir . --select assert_finance_daily_revenue --store-failures
 ```
 
+To reproduce the missing-payment investigation, compile the analysis and execute the resulting SQL against the Batch 2 warehouse:
+
+```bash
+uv run --locked dbt compile --select missing_payment_events --profiles-dir .
+```
+
+The compiled query is available at `target/compiled/jaffle_shop_cdc/analyses/missing_payment_events.sql`.
+
 The data sources and license are described in [NOTICE.md](NOTICE.md) and [LICENSE-jaffle_shop](LICENSE-jaffle_shop).
 
 ## Future improvements
@@ -169,4 +181,4 @@ The data sources and license are described in [NOTICE.md](NOTICE.md) and [LICENS
 - Add tests for accepted CDC operation/status values, relationship exceptions and complete source delivery.
 - Extend monitoring for freshness, failed reconciliations and pipeline retries.
 - Enforce PII access controls and retention policies.
-- Add SQLFluff linting, GitHub Actions CI, and a fixture-based incremental regression workflow.
+- Extend CI with synthetic fixtures for automated incremental loading and regression tests.
