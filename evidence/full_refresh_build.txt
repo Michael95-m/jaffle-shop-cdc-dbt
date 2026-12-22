@@ -1,0 +1,24 @@
+06:14:15  Running with dbt=1.12.8
+06:14:15  Registered adapter: duckdb=1.12.0
+06:14:16  Found 12 models, 1 snapshot, 9 data tests, 4 sources, 532 macros
+06:14:16  
+06:14:16  Concurrency: 4 threads (target='dev')
+06:14:16  
+06:14:16  1 of 6 START sql incremental model analytics.int_orders_latest ................. [RUN]
+06:14:16  2 of 6 START sql incremental model analytics.int_payments_latest ............... [RUN]
+06:14:16  1 of 6 OK created sql incremental model analytics.int_orders_latest ............ [OK in 0.11s]
+06:14:16  2 of 6 OK created sql incremental model analytics.int_payments_latest .......... [OK in 0.11s]
+06:14:16  3 of 6 START sql incremental model analytics.fct_orders ........................ [RUN]
+06:14:16  4 of 6 START sql incremental model analytics.fct_payments ...................... [RUN]
+06:14:16  3 of 6 OK created sql incremental model analytics.fct_orders ................... [OK in 0.04s]
+06:14:16  4 of 6 OK created sql incremental model analytics.fct_payments ................. [OK in 0.04s]
+06:14:16  5 of 6 START sql incremental model analytics.fct_order_payments ................ [RUN]
+06:14:16  5 of 6 OK created sql incremental model analytics.fct_order_payments ........... [OK in 0.02s]
+06:14:16  6 of 6 START sql incremental model analytics.fct_daily_revenue ................. [RUN]
+06:14:16  6 of 6 OK created sql incremental model analytics.fct_daily_revenue ............ [OK in 0.02s]
+06:14:16  
+06:14:16  Finished running 6 incremental models in 0 hours 0 minutes and 0.29 seconds (0.29s).
+06:14:16  
+06:14:16  Completed successfully
+06:14:16  
+06:14:16  Done. PASS=6 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=6

@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: fct_orders
+    columns:
+      - name: order_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: fct_payments
+    columns:
+      - name: payment_id
+        data_tests:
+          - unique
+          - not_null

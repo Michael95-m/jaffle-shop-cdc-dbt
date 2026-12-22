@@ -1,0 +1,8 @@
+Compared Batch 2 incremental output against full refresh of six models; retained customer snapshot history.
+model | incremental_rows | full_refresh_rows | only_incremental | only_full_refresh
+int_orders_latest | 3055 | 3055 | 0 | 0
+int_payments_latest | 3633 | 3633 | 0 | 0
+fct_orders | 3042 | 3042 | 0 | 0
+fct_payments | 3633 | 3633 | 0 | 0
+fct_order_payments | 3633 | 3633 | 0 | 0
+fct_daily_revenue | 120 | 120 | 0 | 0

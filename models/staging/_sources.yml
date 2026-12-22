@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Source tables loaded from the supplied CSV files.
+    tables:
+      - name: cdc_orders
+        description: Order change events from each batch.
+
+      - name: cdc_payments
+        description: Payment change events from each batch.
+
+      - name: customers
+        description: Latest full customer export. Contains names, emails, and phone numbers.
+
+      - name: finance_daily_revenue
+        description: Daily revenue reference supplied by Finance for reconciliation.
