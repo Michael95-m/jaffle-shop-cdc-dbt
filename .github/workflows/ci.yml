@@ -1,0 +1,34 @@
+name: Data Engineering CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v10
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      - name: Check Python syntax
+        run: uv run --locked python -m compileall -q scripts
+
+      - name: Lint SQL
+        run: uv run --locked sqlfluff lint models tests
+
+      - name: Configure dbt profile
+        run: cp profiles.yml.example profiles.yml
+
+      - name: Validate dbt project
+        run: uv run --locked dbt parse --profiles-dir .

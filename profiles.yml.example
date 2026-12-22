@@ -1,0 +1,8 @@
+jaffle_shop_cdc:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: warehouse.duckdb
+      schema: analytics
+      threads: 4

@@ -1,0 +1,5 @@
+order_date,payment_method,finance_order_count,warehouse_order_count,finance_amount,warehouse_amount,amount_difference
+2018-04-13,bank_transfer,52,42,1592.00,1461.00,-131.00
+2018-04-13,coupon,57,48,944.00,805.00,-139.00
+2018-04-13,credit_card,279,240,9086.00,7862.00,-1224.00
+2018-04-13,gift_card,40,30,1324.00,1059.00,-265.00

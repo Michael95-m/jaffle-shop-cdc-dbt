@@ -1,0 +1,4 @@
+raw.cdc_orders: 3861 rows
+raw.cdc_payments: 3948 rows
+raw.customers: 500 rows
+raw.finance_daily_revenue: 31 rows
